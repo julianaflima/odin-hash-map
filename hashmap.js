@@ -1,6 +1,7 @@
 class HashMap {
 
-	static #array = [];
+	static #array = new Array(16).fill(null);
+	// static #array = [];
 	static #capacity = 16;
 	static #loadFactor = 0.75;
 
@@ -105,6 +106,15 @@ class HashMap {
 		return 'not dealt with yet'
 	}
 
+	length() {
+		let counter = 0;
+
+		for (let i = 0; i < HashMap.#capacity; i++) {
+			counter = countNodesFromBucket(HashMap.#array[i], counter);
+		}
+		return counter;
+	}
+
 	gett() {
 		return HashMap.#array;
 	}
@@ -115,6 +125,12 @@ function getValueFromKey(key, bucket) {
 	if ( bucket == undefined || bucket == null) return null;
 	if ( bucket.hasOwnProperty(key) ) return bucket[key];
 	return getValueFromKey(key, bucket.next);
+}
+
+function countNodesFromBucket(bucket, counter) {
+	if (!bucket) return counter;
+	counter = countNodesFromBucket(bucket.next, counter) + 1;
+	return counter;
 }
 
 
