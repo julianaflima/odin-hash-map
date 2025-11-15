@@ -16,11 +16,11 @@ class HashMap {
 	}
 
 
-	// get element in the array where the key:value should be
-	_getElement(key) {
+	// get bucket in the array where the key:value should be
+	_getBucket(key) {
 		const index = this.hash(key);
-		const element = HashMap.#array[index];
-		return element;
+		const bucket = HashMap.#array[index];
+		return bucket;
 	}
 
 
@@ -31,15 +31,15 @@ class HashMap {
 		}
 
 		const index = this.hash(key);
-		let elAtIndex = this._getElement(key);
+		let bucket = this._getBucket(key);
 
 		// if bucket is empty
-		if ( elAtIndex == undefined ) {
+		if ( bucket == undefined ) {
 			HashMap.#array[index] = newEntry;
 		} //
 		// go over each node and check if the key is already there
 		else {
-			let tempHead = elAtIndex;
+			let tempHead = bucket;
 
 			// find the node that points to null or already has key
 			while (tempHead.next !== null && !tempHead.hasOwnProperty(key)) {
@@ -48,7 +48,7 @@ class HashMap {
 
 			if (tempHead.hasOwnProperty(key)){
 				tempHead[key] = value;
-			} else if  (tempHead.next == null) {
+			} else if (tempHead.next == null) {
 				tempHead.next = newEntry;
 			}
 		}
@@ -58,56 +58,51 @@ class HashMap {
 		// console.log(growthNumber);
 	}
 
+
 	get(key) {
-		const element = this._getElement(key);
-		return getValueFromKey(key, element);
+		const bucket = this._getBucket(key);
+		return getValueFromKey(key, bucket);
 	}
+
 
 	has(key) {
-		const element = this._getElement(key);
-		return getValueFromKey(key, element) ? true : false;
+		const bucket = this._getBucket(key);
+		return getValueFromKey(key, bucket) ? true : false;
 	}
 
+
 	remove(key) {
-		// return false is the key is not in the map
-		if (!this.has(key)) return false;
 
 		const index = this.hash(key);
-		const element = HashMap.#array[index];
-		// console.log(element);
-		// console.log(!element);
+		let tempHead = HashMap.#array[index];
+		let oldHead = null;
 
-		// if it's the only element in the bucket, delete it
-		if (element.next == null) {
+		while ( tempHead != null && !tempHead.hasOwnProperty(key) ) {
+				oldHead = tempHead;
+				tempHead = oldHead.next;
+		}
+
+		// if the key doesn't exist
+		if (!tempHead) {
+			return false;
+		}
+		// if it's the only node in the buckt
+		else if (!oldHead && tempHead.next == null) {
 			delete HashMap.#array[index];
 			return true
 		}
-
-		let counter = 0;
-		let isThere = false;
-		let tempHead = HashMap.#array[index];
-		let oldHead = HashMap.#array[index];
-		// console.log('temphead: ')
-		// console.log(tempHead[key]);
-
-		while (!isThere) {
-			counter++;
-			if (tempHead.hasOwnProperty(key)) {
-				isThere = true;
-			}
-			else {
-				oldHead = tempHead;
-				tempHead = oldHead.next;
-			}
-		}
-
-		if (counter == 1) {
+		// if it's the head node
+		else if (!oldHead) {
 			HashMap.#array[index] = tempHead.next;
 			return true;
-		} else {
+		}
+		// all other cases are nodes in the middle
+		else {
 			oldHead.next = tempHead.next;
 			return true;
 		}
+
+		return 'not dealt with yet'
 	}
 
 	gett() {
@@ -116,10 +111,10 @@ class HashMap {
 }
 
 
-function getValueFromKey(key, element) {
-	if ( element == undefined || element == null) return null;
-	if ( element.hasOwnProperty(key) ) return element[key];
-	return getValueFromKey(key, element.next);
+function getValueFromKey(key, bucket) {
+	if ( bucket == undefined || bucket == null) return null;
+	if ( bucket.hasOwnProperty(key) ) return bucket[key];
+	return getValueFromKey(key, bucket.next);
 }
 
 

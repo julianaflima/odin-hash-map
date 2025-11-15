@@ -19,7 +19,7 @@ console.log(test.gett());
 
 // console.log(test.get('gray'));
 // console.log(test.has('blue'));
-console.log(test.remove('gra'));
+console.log(test.remove('wite'));
 
 console.log(test.gett());
 
