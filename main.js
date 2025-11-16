@@ -17,10 +17,12 @@ test.set('kite', 'pink')
 test.set('lion', 'golden')
 console.log(test.gett());
 
-console.log(test.get('gray'));
-console.log(test.has('blue'));
-console.log(test.remove('white'));
-console.log(test.length());
+// console.log(test.get('gray'));
+// console.log(test.has('blue'));
+// console.log(test.remove('white'));
+// console.log(test.clear());
+// console.log(test.keys());
+console.log(test.values());
 
 // console.log(test.gett());
 

@@ -89,7 +89,7 @@ class HashMap {
 		}
 		// if it's the only node in the buckt
 		else if (!oldHead && tempHead.next == null) {
-			delete HashMap.#array[index];
+			HashMap.#array[index] = null;
 			return true
 		}
 		// if it's the head node
@@ -110,16 +110,71 @@ class HashMap {
 		let counter = 0;
 
 		for (let i = 0; i < HashMap.#capacity; i++) {
-			counter = countNodesFromBucket(HashMap.#array[i], counter);
+			counter += countNodesFromBucket(HashMap.#array[i]);
 		}
 		return counter;
 	}
+
+
+	clear() {
+		for (let i = 0; i < HashMap.#capacity; i++){
+			HashMap.#array[i] = null;
+		}
+	}
+
+
+	keys() {
+		let listOfAllKeys = [];
+
+		for (let i = 0; i < HashMap.#capacity; i++) {
+			// if (HashMap.#array[i]) {
+			// console.log(Object.values(HashMap.#array[i]))
+			// }
+
+			const list = listOfKeysInABucket(HashMap.#array[i]);
+			list.forEach((element) => listOfAllKeys.push(element)
+					);
+		}
+
+		return listOfAllKeys;
+	}
+
+
+	values() {
+		let listOfAllValues = [];
+
+		for (let i = 0; i < HashMap.#capacity; i++) {
+			const listPerBucket = listOfValuesInABucket(HashMap.#array[i]);
+			listPerBucket.forEach((element) => listOfAllValues.push(element)
+				);
+		}
+
+		return listOfAllValues;
+	}
+
+
+	entries() {
+
+	}
+
 
 	gett() {
 		return HashMap.#array;
 	}
 }
 
+// WORKING ON IT
+
+function listOfValuesInABucket(bucket, list = []) {
+	if (!bucket) return list;
+	const keys = Object.keys(bucket).filter((element) => element !== 'next');
+	keys.forEach((key) => list.push(bucket[keys])
+		);
+	return listOfValuesInABucket(bucket.next, list);
+}
+
+
+// DONE
 
 function getValueFromKey(key, bucket) {
 	if ( bucket == undefined || bucket == null) return null;
@@ -127,11 +182,22 @@ function getValueFromKey(key, bucket) {
 	return getValueFromKey(key, bucket.next);
 }
 
-function countNodesFromBucket(bucket, counter) {
-	if (!bucket) return counter;
-	counter = countNodesFromBucket(bucket.next, counter) + 1;
-	return counter;
+
+function countNodesFromBucket(bucket) {
+	if (!bucket) return 0;
+	return 1 + countNodesFromBucket(bucket.next);
 }
+
+
+function listOfKeysInABucket(bucket, list = []) {
+	if (!bucket) return list;
+	// get all keys which aren't 'next'
+	const keys = Object.keys(bucket).filter((element) => element !== 'next');
+	keys.forEach((key) => list.push(key));
+	return listOfKeysInABucket(bucket.next, list);
+}
+
+
 
 
 export { HashMap }
