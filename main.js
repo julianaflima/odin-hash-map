@@ -15,6 +15,7 @@ test.set('ice cream', 'white')
 test.set('jacket', 'blue')
 test.set('kite', 'pink')
 test.set('lion', 'golden')
+test.set('moon', 'silver')
 console.log(test.gett());
 
 // console.log(test.get('gray'));
@@ -22,7 +23,8 @@ console.log(test.gett());
 // console.log(test.remove('white'));
 // console.log(test.clear());
 // console.log(test.keys());
-console.log(test.values());
+// console.log(test.values());
+// console.log(test.entries());
 
 // console.log(test.gett());
 

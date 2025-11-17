@@ -28,6 +28,7 @@ class HashMap {
 	set(value, key) {
 		const newEntry = {
 			[key]: value,
+			teste: 'testando',
 			next: null
 		}
 
@@ -154,7 +155,14 @@ class HashMap {
 
 
 	entries() {
+		let listOfAllKeyValuePairs = [];
 
+		for (let i = 0; i < HashMap.#capacity; i++) {
+			const listPerBucket = listOfEntriesInABucket(HashMap.#array[i]);
+			listPerBucket.forEach((element) => listOfAllKeyValuePairs.push(element));
+		}
+
+		return listOfAllKeyValuePairs;
 	}
 
 
@@ -165,13 +173,9 @@ class HashMap {
 
 // WORKING ON IT
 
-function listOfValuesInABucket(bucket, list = []) {
-	if (!bucket) return list;
-	const keys = Object.keys(bucket).filter((element) => element !== 'next');
-	keys.forEach((key) => list.push(bucket[keys])
-		);
-	return listOfValuesInABucket(bucket.next, list);
-}
+
+
+
 
 
 // DONE
@@ -197,6 +201,22 @@ function listOfKeysInABucket(bucket, list = []) {
 	return listOfKeysInABucket(bucket.next, list);
 }
 
+
+function listOfValuesInABucket(bucket, list = []) {
+	if (!bucket) return list;
+	const keys = Object.keys(bucket).filter((element) => element !== 'next');
+	keys.forEach((key) => list.push(bucket[keys])
+		);
+	return listOfValuesInABucket(bucket.next, list);
+}
+
+
+function listOfEntriesInABucket(bucket, list = []) {
+	if (!bucket) return list;
+	const entries = Object.entries(bucket).filter(([key, value]) => key !== 'next');
+	list.push(entries)
+	return listOfEntriesInABucket(bucket.next, list);
+}
 
 
 
