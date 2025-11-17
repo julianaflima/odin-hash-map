@@ -2,7 +2,8 @@ class HashMap {
 
 	static #array = new Array(16).fill(null);
 	// static #array = [];
-	static #capacity = 16;
+	static #originalCapacity = 16;
+	static #capacity = HashMap.#originalCapacity;
 	static #loadFactor = 0.75;
 
 	hash(key) {
@@ -83,30 +84,6 @@ class HashMap {
 	}
 
 	set(value, key) {
-		// Check if it's time increase the size of the array
-		// const growthNumber = HashMap.#capacity * HashMap.#loadFactor;
-		// const numberOfEntries = this.length();
-
-		// if (numberOfEntries >= growthNumber) {
-		// 	HashMap.#capacity = HashMap.#capacity * 2;
-
-		// 	// get a list of all entries 
-		// 	const allEntries = this.entries();
-
-		// 	// duplicate the array and erase all buckets
-		// 	HashMap.#array = new Array(HashMap.#capacity).fill(null)
-
-		// 	// copy the old entries to the new array
-		// 	for (let i = 0; i < allEntries.length; i++){
-		// 		// console.log(allEntries[i]);
-		// 		// console.log(allEntries[i][0].length);
-		// 		// console.log('key:' , allEntries[i][0])
-		// 		// console.log('value:' , allEntries[i][1])
-		// 		this.#addValueKey(allEntries[i][1], allEntries[i][0]);
-		// 	}
-
-		// }
-
 		this.#shouldResize();
 
 		// Add new entry
@@ -171,12 +148,9 @@ class HashMap {
 	}
 
 
+	//reset to original capacity
 	clear() {
-		for (let i = 0; i < HashMap.#capacity; i++){
-			HashMap.#array[i] = null;
-		}
-
-		//TODO: reset to old capacity
+		HashMap.#array = new Array(HashMap.#originalCapacity).fill(null);
 	}
 
 
@@ -184,10 +158,6 @@ class HashMap {
 		let listOfAllKeys = [];
 
 		for (let i = 0; i < HashMap.#capacity; i++) {
-			// if (HashMap.#array[i]) {
-			// console.log(Object.values(HashMap.#array[i]))
-			// }
-
 			const list = listOfKeysInABucket(HashMap.#array[i]);
 			list.forEach((element) => listOfAllKeys.push(element)
 					);
@@ -230,16 +200,7 @@ class HashMap {
 // WORKING ON IT
 
 
-function numberOfUsedBuckets(array, capacity){
-	let counter = 0;
 
-	for (let i = 0; i < capacity; i++) {
-		if (!array[i]) {}
-		else counter++;
-	}
-
-	return counter;
-}
 
 
 
@@ -279,18 +240,26 @@ function listOfValuesInABucket(bucket, list = []) {
 
 function listOfEntriesInABucket(bucket, list = []) {
 	if (!bucket) return list;
-	// console.log('first: ', Object.entries(bucket))
+
 	const entries = Object.entries(bucket).filter(([key, value]) => key !== 'next');
-	// console.log('entrie', entries)
-	// console.log('length', entries.length)
 
 	for (let i = 0; i < entries.length; i++){
 		list.push(entries[i]);
 	}
-	// list.push(entries);
-	// console.log('per bucket: ', list)
 
 	return listOfEntriesInABucket(bucket.next, list);
+}
+
+
+function numberOfUsedBuckets(array, capacity){
+	let counter = 0;
+
+	for (let i = 0; i < capacity; i++) {
+		if (!array[i]) {}
+		else counter++;
+	}
+
+	return counter;
 }
 
 
