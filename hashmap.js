@@ -148,7 +148,7 @@ class HashMap {
 	}
 
 
-	//reset to original capacity
+	//Reset array to original capacity
 	clear() {
 		HashMap.#array = new Array(HashMap.#originalCapacity).fill(null);
 	}

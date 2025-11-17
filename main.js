@@ -15,25 +15,28 @@ test.set('ice cream', 'white')
 test.set('jacket', 'blue')
 test.set('kite', 'pink')
 test.set('lion', 'golden')
-// test.set('moon', 'silver')
-console.log(test.gett());
+test.set('moon', 'silver')
+// console.log(test.gett());
 
-console.log(test.get('gray'));
+
+// console.log(test.get('green'));
 // console.log(test.has('pink'));
 // console.log(test.remove('white'));
-console.log(test.clear());
+// console.log(test.clear());
 // console.log(test.keys());
 // console.log(test.values());
 // console.log(test.entries());
 
-console.log(test.gett());
+
+
+// console.log(test.gett());
 
 
 // test.set('apple', 'red');
 // console.log('first: ');
 // console.log(test.gett());
 
-// test.set('strawberry', 'red'); // this won't go through the loop because the previous next == null
+// test.set('strawberry', 'red'); 
 // console.log('second: ');
 // console.log(test.gett());
 
